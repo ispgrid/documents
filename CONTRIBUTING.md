@@ -7,7 +7,7 @@ Thanks for helping. This add-on follows [ISPGrid's contributing guide](https://g
 - Work on a branch from `master` (no `/` in branch names) and keep commits small with a short imperative subject.
 - Run the tests in an ISPGrid checkout as described in the README's "Development" section, and run ISPGrid's
   `vendor/bin/pint` on the files you changed.
-- Every UI string goes through `__()` and needs a Hindi entry in `lang/hi.json`.
+- Every UI string goes through `__()` and needs an entry in each `lang/*.json` file (hi, bn, pt_BR, id, ur and ar).
 - Never write FreeRADIUS's `rad*` tables, never drop or empty `ispgrid_documents` in a migration, and never remove a
   customer's documents except through Erase: ISPs must keep them.
 

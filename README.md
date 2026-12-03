@@ -33,7 +33,7 @@ business), so the add-on asks only whether a customer needs documents at all.
 - **Permissions** on the Roles screen, none given to a role on install (Admin has them all):
   "View customer documents", "Upload documents", "Edit and delete documents", "Restore deleted documents", "Erase
   deleted documents" and "Document types". Ticking one ticks what it needs (Erase ticks Restore, which ticks View).
-- English and Hindi.
+- English, Hindi, Bengali, Portuguese (Brazil), Indonesian, Urdu and Arabic.
 
 Not yet: shrinking photos on the phone before upload.
 

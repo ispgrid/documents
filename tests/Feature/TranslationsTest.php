@@ -1,9 +1,10 @@
 <?php
 
 /*
-| Every string this add-on shows has a Hindi entry, here or in core's lang/hi.json.
+| Every string this add-on shows has an entry in each language the panel offers, here or in core's own file.
+| The languages come from core's config, so an add-on is checked against the languages of the core it runs on.
 */
-it('ships every string it shows in Hindi', function () {
+it('ships every string it shows in every panel language', function () {
     $root = dirname(__DIR__, 2);
     $strings = [];
 
@@ -16,10 +17,20 @@ it('ships every string it shows in Hindi', function () {
         }
     }
 
-    $known = array_merge(
-        json_decode((string) file_get_contents(base_path('lang/hi.json')), true),
-        json_decode((string) file_get_contents("{$root}/lang/hi.json"), true),
-    );
+    $read = fn (string $path): array => is_file($path) ? json_decode((string) file_get_contents($path), true) : [];
+    $missing = [];
 
-    expect(array_values(array_diff(array_unique($strings), array_keys($known))))->toBe([]);
+    foreach (array_keys(config('app.locales')) as $locale) {
+        if ($locale === 'en') {
+            continue;
+        }
+
+        $known = array_merge($read(base_path("lang/{$locale}.json")), $read("{$root}/lang/{$locale}.json"));
+
+        foreach (array_diff(array_unique($strings), array_keys($known)) as $string) {
+            $missing[] = "{$locale}: {$string}";
+        }
+    }
+
+    expect($missing)->toBe([]);
 });
