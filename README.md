@@ -117,6 +117,15 @@ ISPGRID_ADDONS=on php vendor/bin/pest --test-directory=vendor/ispgrid/documents/
 Do not commit the changed `composer.json` and `composer.lock` in the ISPGrid checkout. The tests use the database
 `ispgrid_documents_test` next to ISPGrid's `radius_test`.
 
+## Built with
+
+Runs inside [ISPGrid](https://github.com/ispgrid/ispgrid) and uses what it is built with: [Laravel](https://laravel.com),
+[Livewire](https://livewire.laravel.com), [Alpine.js](https://alpinejs.dev), [Tailwind CSS](https://tailwindcss.com) and
+[Heroicons](https://heroicons.com).
+
+Tests use [Pest](https://pestphp.com). Each project keeps its own licence; this add-on is not affiliated with or
+endorsed by any of them.
+
 ## License
 
 MIT
